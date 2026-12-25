@@ -313,8 +313,11 @@ class _Choice<V> extends StatelessWidget {
 
 class _AccountBox extends StatelessWidget {
   const _AccountBox();
+  // Écoute l'état elle-même : un widget const n'est pas redessiné avec son parent.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: app, builder: (context, _) => _box(context));
+
+  Widget _box(BuildContext context) {
     final me = app.me!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -253,7 +253,7 @@ class _WantedCard extends StatelessWidget {
           runSpacing: 6,
           children: [
             if (st.cleared) Tag(tr('HORS DE CAUSE', 'CLEARED'), color: Pal.mint, fg: Pal.ink, size: 12) else if (st.cracked) Tag(tr('A CRAQUÉ', 'CRACKED'), color: Pal.tomato, fg: Pal.ink, size: 12),
-            if (votes != null) Tag(tr('$votes votes', '$votes votes'), color: favourite ? Pal.mustard : Pal.ink, fg: favourite ? Pal.ink : Pal.paper, icon: Glyph.people, size: 12),
+            if (votes != null) Tag(votesText(votes!), color: favourite ? Pal.mustard : Pal.ink, fg: favourite ? Pal.ink : Pal.paper, icon: Glyph.people, size: 12),
           ],
         ),
       ],

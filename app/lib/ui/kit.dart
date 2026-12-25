@@ -747,3 +747,28 @@ class GamePage extends StatelessWidget {
     );
   }
 }
+
+/// Sur grand écran, tout grandit ensemble : en plein écran ou en stream, rien ne reste minuscule.
+class BigScreen extends StatelessWidget {
+  const BigScreen({super.key, required this.child});
+  final Widget child;
+
+  static double scaleFor(Size s) => s.width < 1000 || s.height < 560 ? 1 : math.min(s.width / 1440, s.height / 810).clamp(1, 2.4).toDouble();
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final k = scaleFor(mq.size);
+    if (k == 1) return child;
+    final size = mq.size / k;
+    return FittedBox(
+      child: SizedBox.fromSize(
+        size: size,
+        child: MediaQuery(
+          data: mq.copyWith(size: size, devicePixelRatio: mq.devicePixelRatio * k, padding: mq.padding / k, viewPadding: mq.viewPadding / k, viewInsets: mq.viewInsets / k),
+          child: child,
+        ),
+      ),
+    );
+  }
+}

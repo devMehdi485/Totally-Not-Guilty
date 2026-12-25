@@ -15,6 +15,7 @@ import 'package:totally_not_guilty/screens/settings.dart';
 import 'package:totally_not_guilty/screens/shop.dart';
 import 'package:totally_not_guilty/screens/streamer.dart';
 import 'package:totally_not_guilty/screens/trial.dart';
+import 'package:totally_not_guilty/ui/kit.dart' show BigScreen;
 
 import 'brand_sheet_test.dart' show loadFonts;
 import 'fake_server.dart';
@@ -39,10 +40,11 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(
       MaterialApp(
-        home: MediaQuery(
+        builder: (context, child) => MediaQuery(
           data: MediaQueryData(size: size, textScaler: TextScaler.linear(text)),
-          child: page,
+          child: BigScreen(child: child!),
         ),
+        home: page,
       ),
     );
     for (var i = 0; i < 6; i++) {
@@ -126,6 +128,33 @@ void main() {
     await t.runAsync(app.connect);
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(HomeScreen), findsOneWidget);
+    await close(t);
+  });
+
+  testWidgets('créer un compte puis se déconnecter met le dossier à jour', (t) async {
+    await t.runAsync(bootApp);
+    await show(t, const Size(1280, 800), const SettingsScreen());
+    Future<void> tap(String text) async {
+      await t.tap(find.text(text).last);
+      for (var i = 0; i < 5; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    expect(find.textContaining('Tu joues en invité'), findsOneWidget);
+    await tap('Créer un compte');
+    final form = find.descendant(of: find.byType(AccountForm), matching: find.byType(TextField));
+    await t.enterText(form.at(0), 'ana@example.com');
+    await t.enterText(form.at(1), 'motdepasse1');
+    await tap('Créer mon compte');
+    expect(find.byType(AccountForm), findsNothing);
+    expect(find.text('ana@example.com'), findsOneWidget);
+    app.update(() => app.streamer = true);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('ana@example.com'), findsNothing, reason: 'le mode streamer cache l’e-mail');
+    await tap('Se déconnecter');
+    expect(find.textContaining('Tu joues en invité'), findsOneWidget);
     await close(t);
   });
 

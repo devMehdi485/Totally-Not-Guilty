@@ -25,6 +25,7 @@ class FakeServer {
     final Object body = switch (p) {
       '/api/session' => fixture('session'),
       '/api/me' => (fixture('session')['me'] as Map),
+      '/api/auth/register' => {...(fixture('session')['me'] as Map), 'email': (jsonDecode(r.body) as Map)['email']},
       '/api/catalog' => fixture('catalog_${r.url.queryParameters['lang']}'),
       '/api/games' => fixture('game_new_$lang'),
       '/api/rooms' => {'code': 'ABCDE', 'url': 'http://localhost/vote/ABCDE'},

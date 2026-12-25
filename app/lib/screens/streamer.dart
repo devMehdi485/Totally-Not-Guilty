@@ -128,6 +128,8 @@ class StreamerColumn extends StatelessWidget {
   );
 }
 
+String votesText(int n) => n == 1 ? '1 vote' : '$n votes';
+
 /// Emplacement libre : le streamer y pose sa caméra dans son logiciel de diffusion.
 class WebcamSlot extends StatelessWidget {
   const WebcamSlot({super.key});
@@ -192,7 +194,7 @@ class VotePanel extends StatelessWidget {
             ] else ...[
               for (final (i, p) in desk.s.info.suspects.indexed) _VoteBar(i + 1, p.id, p.name, desk.votes[i], desk.total),
               const SizedBox(height: 6),
-              Text(tr('${desk.total} votes', '${desk.total} votes'), style: T.body(14, weight: 700), textAlign: TextAlign.center),
+              Text(votesText(desk.total), style: T.body(14, weight: 700), textAlign: TextAlign.center),
               if (app.twitch.isNotEmpty && desk.open) Text(desk.chatOn ? tr('Chat Twitch connecté', 'Twitch chat connected') : tr('Connexion au chat Twitch…', 'Connecting to Twitch chat…'), style: T.body(13), textAlign: TextAlign.center),
               const SizedBox(height: 10),
               if (desk.open && !compact) ...[

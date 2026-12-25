@@ -72,6 +72,7 @@ class _TotallyNotGuiltyState extends State<TotallyNotGuilty> with WidgetsBinding
         ),
         textSelectionTheme: TextSelectionThemeData(selectionColor: Pal.mustard.withValues(alpha: .6), selectionHandleColor: Pal.tomato),
       ),
+      builder: (context, child) => BigScreen(child: child!),
       home: const _Gate(),
     ),
   );
