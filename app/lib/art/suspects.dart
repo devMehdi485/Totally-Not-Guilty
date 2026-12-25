@@ -539,7 +539,7 @@ void _fredo(Ink k, Pose p) {
   k.stroke([_o(146, 386), _o(168, 383)], width: 4);
   k.stroke([_o(149, 400), _o(171, 397)], width: 4);
   if (lit) {
-    k.canvas.drawCircle(_o(200, 226), 150, Paint()..color = const Color(0x22FFF3A6));
+    k.canvas.drawCircle(_o(200, 226), 190, Paint()..shader = Gradient.radial(_o(200, 226), 190, const [Color(0x55FFF3A6), Color(0x00FFF3A6)]));
   }
   k.sweat(const Rect.fromLTWH(80, 90, 240, 260), p);
 }
