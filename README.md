@@ -110,9 +110,10 @@ L'adresse du serveur est inscrite dans l'app : si elle change, il faut refaire l
 | Paiement web | Stripe, compte demandé avant l'achat | L'achat se retrouve sur Android et inversement |
 | Package | `com.totallynotguilty.app` | Définitif après la première publication |
 
-## Ce qui n'a pas pu être essayé ici
+## Ce qui a été essayé, et ce qui ne l'a pas été
 
-Les branchements suivants sont écrits et testés avec de faux services, mais pas avec les vrais, faute de comptes : IA des suspects, Stripe, Google Play, Resend, et l'image Docker. Fais une partie et un achat de test avant d'ouvrir au public.
+- **Essayé** : parties complètes dans Chromium (PC, téléphone, streamer, tout à la voix avec un micro simulé), comptes sur deux appareils, votes, partage d'image et de clip. Sur un téléphone Android virtuel : lancement, connexion au serveur, scène de crime, fabrication du clip. Les écrans sont vérifiés sur sept formats, dans les deux langues.
+- **Pas essayé, faute de comptes ou de matériel** : l'IA des suspects avec une vraie clé, Stripe, Google Play et Resend réels, la construction de l'image Docker, un vrai téléphone (micro, voix, vibrations). Fais une partie et un achat de test avant d'ouvrir au public.
 
 ## Sécurité
 

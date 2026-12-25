@@ -259,14 +259,19 @@ class _NavButton extends StatelessWidget {
       lift: 3 * (1 - press),
       radius: 16,
       stroke: 3,
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          InkIcon(icon, size: 21),
-          const SizedBox(width: 6),
-          Flexible(child: Text(text, style: T.shout(16), maxLines: 1, overflow: TextOverflow.ellipsis)),
-        ],
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 9),
+      child: SizedBox(
+        height: 22,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            children: [
+              InkIcon(icon, size: 21),
+              const SizedBox(width: 6),
+              Text(text, style: T.shout(16), maxLines: 1),
+            ],
+          ),
+        ),
       ),
     ),
   );
