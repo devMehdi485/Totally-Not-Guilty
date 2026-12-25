@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.jks
+*.keystore
+key.properties
+.DS_Store
+.idea/
+.vscode/
+.data/
+app/build/
