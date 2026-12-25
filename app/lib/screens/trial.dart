@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart' hide Ink;
 
 import '../art/suspects.dart';
 import '../art/trial.dart';
-import '../core/api.dart';
 import '../core/app.dart';
 import '../core/audio.dart';
 import '../core/models.dart';
@@ -16,9 +15,6 @@ import '../ui/clock.dart';
 import '../ui/kit.dart';
 import 'results.dart';
 import 'streamer.dart';
-
-/// Nom court du site, affiché sur les images partagées.
-String get siteName => Uri.parse(apiBase).host.replaceFirst('www.', '');
 
 TrialShow showOf(Session s, {String quote = '', String? accused}) {
   final v = s.game.verdict;
@@ -33,7 +29,7 @@ TrialShow showOf(Session s, {String quote = '', String? accused}) {
     quote: quote,
     escape: v?.escape ?? '',
     rank: v?.rank ?? '',
-    site: const {'localhost', '127.0.0.1', '10.0.2.2'}.contains(siteName) ? '' : siteName,
+    site: app.catalog!.site,
   );
 }
 

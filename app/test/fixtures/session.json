@@ -1,0 +1,19 @@
+{
+ "token": "jeton-de-test",
+ "me": {
+  "id": "wkBUL2RS30DVoMQT",
+  "email": null,
+  "progress": {
+   "xp": 0,
+   "games": 0,
+   "wins": 0,
+   "mythos": 0,
+   "solved": {},
+   "bestRank": {},
+   "streak": 0,
+   "lastDaily": null
+  },
+  "skus": [],
+  "grants": []
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "qupKbY1ewjyfhByc",
+ "caseId": "pop",
+ "lang": "en",
+ "daily": null,
+ "twist": {
+  "id": "normal",
+  "name": "Normal (sort of)",
+  "text": "No modifier. They’re just like this."
+ },
+ "questionsLeft": 12,
+ "maxQuestions": 12,
+ "mythos": [],
+ "found": [],
+ "suspects": [
+  {
+   "id": "rosa",
+   "opened": false,
+   "cracked": false,
+   "stress": 10,
+   "log": [],
+   "claim": null,
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  },
+  {
+   "id": "kipik",
+   "opened": false,
+   "cracked": false,
+   "stress": 10,
+   "log": [],
+   "claim": null,
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  },
+  {
+   "id": "fork",
+   "opened": false,
+   "cracked": false,
+   "stress": 10,
+   "log": [],
+   "claim": null,
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  }
+ ],
+ "verdict": null
+}

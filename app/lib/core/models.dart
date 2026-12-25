@@ -72,6 +72,7 @@ class Product {
 class Catalog {
   Catalog(Json j)
     : today = j['today'],
+      site = j['site'] ?? '',
       dailyCase = j['daily']['caseId'],
       dailyTwist = j['daily']['twist'],
       stripe = j['payments']['stripe'],
@@ -80,6 +81,9 @@ class Catalog {
       twists = _list(j['twists'], TwistInfo.new),
       products = _list(j['products'], Product.new),
       cases = _list(j['cases'], CaseInfo.new);
+
+  /// Nom du site affiché sur les images partagées, « jeu.fr ».
+  final String site;
   final String today, dailyCase, dailyTwist;
   final bool stripe, google, testPay;
   final List<TwistInfo> twists;

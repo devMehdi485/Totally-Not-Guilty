@@ -1,0 +1,616 @@
+{
+ "today": "2026-12-25",
+ "site": "totallynotguilty.app",
+ "daily": {
+  "caseId": "pop",
+  "twist": "Et si c’était TOI ?"
+ },
+ "payments": {
+  "stripe": false,
+  "google": false,
+  "test": true
+ },
+ "twists": [
+  {
+   "id": "normal",
+   "free": true,
+   "name": "Normal (enfin…)",
+   "text": "Aucune consigne. Ils sont déjà comme ça."
+  },
+  {
+   "id": "rhyme",
+   "free": true,
+   "name": "Ça rime ou je crie",
+   "text": "Tout le monde répond en rimes."
+  },
+  {
+   "id": "soap",
+   "free": true,
+   "name": "Telenovela",
+   "text": "Révélations, gifles imaginaires, jumeau caché."
+  },
+  {
+   "id": "sports",
+   "free": true,
+   "name": "Commentaire sportif",
+   "text": "Ils commentent leur propre interrogatoire."
+  },
+  {
+   "id": "paranoid",
+   "free": true,
+   "name": "Et si c’était TOI ?",
+   "text": "Ils sont persuadés que le détective est coupable."
+  },
+  {
+   "id": "shopping",
+   "free": false,
+   "name": "Téléachat",
+   "text": "Chaque alibi est en promotion."
+  },
+  {
+   "id": "asmr",
+   "free": false,
+   "name": "ASMR",
+   "text": "Tout le monde chuchote. C’est insupportable."
+  },
+  {
+   "id": "medieval",
+   "free": false,
+   "name": "Taverne médiévale",
+   "text": "Oyez ! Point ne suis coupable !"
+  },
+  {
+   "id": "horror",
+   "free": false,
+   "name": "Film d’horreur",
+   "text": "Voix grave. Tout est une menace. Même le goûter."
+  }
+ ],
+ "products": [
+  {
+   "sku": "pack_saison1",
+   "cents": 499,
+   "name": "Pack Saison 1",
+   "text": "Les 3 affaires payantes. 9 vérités à découvrir.",
+   "grants": [
+    "case_sauna",
+    "case_moon",
+    "case_cereal"
+   ]
+  },
+  {
+   "sku": "case_sauna",
+   "cents": 199,
+   "name": "Flaque au sauna",
+   "text": "Un bonhomme de neige est allé au sauna. Il voulait juste transpirer un peu.",
+   "grants": [
+    "case_sauna"
+   ]
+  },
+  {
+   "sku": "case_moon",
+   "cents": 199,
+   "name": "Qui a croqué la Lune ?",
+   "text": "Il en manque un bout. Il y a des traces de dents.",
+   "grants": [
+    "case_moon"
+   ]
+  },
+  {
+   "sku": "case_cereal",
+   "cents": 199,
+   "name": "Céréales Killer",
+   "text": "Un influenceur retrouvé tout mou dans un bol géant.",
+   "grants": [
+    "case_cereal"
+   ]
+  },
+  {
+   "sku": "pack_dingueries",
+   "cents": 299,
+   "name": "Pack Dingueries",
+   "text": "Choisis ton modificateur, et débloque téléachat, ASMR, taverne et film d’horreur.",
+   "grants": [
+    "twists"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "pop",
+   "free": true,
+   "title": "Le marié a fait POP",
+   "hook": "Le marié était un ballon. Tous les invités piquent.",
+   "place": "Salle des fêtes « Le Grand Piquant »",
+   "time": "21:07",
+   "victim": {
+    "name": "Gaston Ballon",
+    "state": "Dégonflé. Vexé. Il tient dans une enveloppe."
+   },
+   "flash": [
+    "Drame à la salle des fêtes : un marié éclate de joie. Puis éclate tout court.",
+    "Le mariage a duré quatre secondes. Un record, selon le traiteur.",
+    "La police recherche quelqu’un de pointu. Les invités sont un cactus, un hérisson et une fourchette."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "balloon",
+     "name": "Le marié (ce qu’il en reste)"
+    },
+    {
+     "id": "cake",
+     "name": "La pièce montée"
+    },
+    {
+     "id": "turntable",
+     "name": "Les platines"
+    },
+    {
+     "id": "photo",
+     "name": "Le photomaton"
+    },
+    {
+     "id": "bouquet",
+     "name": "Le bouquet"
+    },
+    {
+     "id": "guestbook",
+     "name": "Le livre d’or"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "rosa",
+     "name": "Rosa Piquetout",
+     "role": "Mariée. Cactus. Très tactile.",
+     "bio": "Veuve depuis quatre secondes. Réclame déjà un câlin.",
+     "voice": {
+      "pitch": 1.55,
+      "rate": 0.92,
+      "gender": "f"
+     },
+     "scream": "MON CŒUR, TU ME BRISES LE POT !",
+     "motives": [
+      {
+       "id": "rosa_hotair",
+       "text": "Gaston allait s’enfuir avec une montgolfière"
+      },
+      {
+       "id": "rosa_insurance",
+       "text": "Elle touche l’assurance-vie : 12 € et un bon d’achat"
+      },
+      {
+       "id": "rosa_hug",
+       "text": "Il ne la serrait pas assez fort (il n’a pas de bras)"
+      }
+     ]
+    },
+    {
+     "id": "kipik",
+     "name": "DJ Kipik",
+     "role": "DJ de mariage. Hérisson. Beaucoup de basses.",
+     "bio": "Parle de lui à la troisième personne. Ponctue tout par un klaxon.",
+     "voice": {
+      "pitch": 1.35,
+      "rate": 1.28,
+      "gender": "m"
+     },
+     "scream": "COUPEZ LE SON ! COUPEZ TOUT ! COUPEZ KIPIK !",
+     "motives": [
+      {
+       "id": "kipik_slow",
+       "text": "Gaston avait exigé un slow de 47 minutes"
+      },
+      {
+       "id": "kipik_brush",
+       "text": "Gaston l’a présenté comme « DJ Brosse à cheveux »"
+      },
+      {
+       "id": "kipik_sugar",
+       "text": "Gaston voulait le payer en dragées"
+      }
+     ]
+    },
+    {
+     "id": "fork",
+     "name": "Maître Fourchette",
+     "role": "Traiteur. Fourchette. Trop bien pour vous.",
+     "bio": "Quatre dents, zéro sourire. Ne prononcez pas le mot « cuillère ».",
+     "voice": {
+      "pitch": 0.62,
+      "rate": 0.88,
+      "gender": "m"
+     },
+     "scream": "PAS LE LAVE-VAISSELLE ! TOUT SAUF LE LAVE-VAISSELLE !",
+     "motives": [
+      {
+       "id": "fork_soup",
+       "text": "Gaston avait commandé un menu 100 % soupe"
+      },
+      {
+       "id": "fork_plastic",
+       "text": "Gaston l’a placé à la table des couverts en plastique"
+      },
+      {
+       "id": "fork_stars",
+       "text": "Gaston a mis 2 étoiles à son buffet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sauna",
+   "free": false,
+   "title": "Flaque au sauna",
+   "hook": "Un bonhomme de neige est allé au sauna. Il voulait juste transpirer un peu.",
+   "place": "Spa « Au Pore Dilaté »",
+   "time": "15:30",
+   "victim": {
+    "name": "Bernard Flocon",
+    "state": "Liquide. Il est dans un seau. Il demande de ses nouvelles."
+   },
+   "flash": [
+    "Alerte bien-être : un bonhomme de neige retrouvé très, très détendu.",
+    "« Il ne restait qu’un chapeau et beaucoup d’eau », raconte la femme de ménage, qui a glissé dessus.",
+    "Trois clients étaient sur place : un sèche-cheveux, une yéti, et le nez de la victime."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bucket",
+     "name": "Le seau (c’est Bernard)"
+    },
+    {
+     "id": "thermostat",
+     "name": "Le thermostat"
+    },
+    {
+     "id": "towels",
+     "name": "La pile de serviettes"
+    },
+    {
+     "id": "locker",
+     "name": "Le casier n° 7"
+    },
+    {
+     "id": "register",
+     "name": "Le registre du spa"
+    },
+    {
+     "id": "hat",
+     "name": "Le chapeau"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "turbo",
+     "name": "Coach Turbo",
+     "role": "Sèche-cheveux. Coach de vie. 2 000 watts.",
+     "bio": "Il CRIE. Il souffle le chaud et le chaud.",
+     "voice": {
+      "pitch": 0.95,
+      "rate": 1.32,
+      "gender": "m"
+     },
+     "scream": "SURCHAUFFE ! SURCHAUFFE ! JE SENS LE PLASTIQUE !",
+     "motives": [
+      {
+       "id": "turbo_cold",
+       "text": "Bernard disait à ses élèves que le froid, c’est mieux pour les abdos"
+      },
+      {
+       "id": "turbo_quit",
+       "text": "Bernard a quitté le programme « Sec en 30 jours » au bout de 4 minutes"
+      },
+      {
+       "id": "turbo_plug",
+       "text": "Bernard l’a débranché en plein discours"
+      }
+     ]
+    },
+    {
+     "id": "yetina",
+     "name": "Yétina",
+     "role": "Yéti. Influenceuse skincare. Chuchote.",
+     "bio": "47 étapes de soin. 3 milliards de poils. Tout est « naturel ».",
+     "voice": {
+      "pitch": 0.55,
+      "rate": 0.82,
+      "gender": "f"
+     },
+     "scream": "GRRROUAAARR ! … pardon. … GRRROUAAARR !",
+     "motives": [
+      {
+       "id": "yetina_pores",
+       "text": "Bernard avait la peau parfaite, sans crème, et il s’en vantait"
+      },
+      {
+       "id": "yetina_wax",
+       "text": "Bernard allait révéler qu’elle s’épile"
+      },
+      {
+       "id": "yetina_collab",
+       "text": "Bernard lui a volé un partenariat avec une marque de glaçons"
+      }
+     ]
+    },
+    {
+     "id": "carl",
+     "name": "Carl Carotte",
+     "role": "Carotte. Ex-nez de la victime. Solo.",
+     "bio": "A quitté le visage de Bernard « pour des raisons artistiques ».",
+     "voice": {
+      "pitch": 1.75,
+      "rate": 1.05,
+      "gender": "m"
+     },
+     "scream": "PAS EN PURÉE ! J’AI UNE CARRIÈRE !",
+     "motives": [
+      {
+       "id": "carl_radish",
+       "text": "Bernard l’avait remplacé par un radis"
+      },
+      {
+       "id": "carl_royalties",
+       "text": "Bernard ne payait pas ses droits d’auteur sur son profil"
+      },
+      {
+       "id": "carl_mash",
+       "text": "Bernard l’avait menacé de finir en purée"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "free": false,
+   "title": "Qui a croqué la Lune ?",
+   "hook": "Il en manque un bout. Il y a des traces de dents.",
+   "place": "La Lune, côté terrasse",
+   "time": "03:12",
+   "victim": {
+    "name": "La Lune",
+    "state": "Croquée. Elle dit que ça va. Ça ne va pas."
+   },
+   "flash": [
+    "Info spatiale : la Lune passe de pleine à « presque pleine » en une seule bouchée.",
+    "Les marées sont perdues. Les loups-garous ne le sont qu’aux trois quarts.",
+    "Trois individus rôdaient en orbite : le Soleil, un touriste alien et un hamster en uniforme."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bite",
+     "name": "La trace de morsure"
+    },
+    {
+     "id": "crumbs",
+     "name": "Les miettes"
+    },
+    {
+     "id": "flag",
+     "name": "Le drapeau"
+    },
+    {
+     "id": "telescope",
+     "name": "Le télescope de surveillance"
+    },
+    {
+     "id": "reviews",
+     "name": "Le cahier des avis"
+    },
+    {
+     "id": "rover",
+     "name": "La voiturette lunaire"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "solange",
+     "name": "Solange Soleil",
+     "role": "Le Soleil. Star. Littéralement.",
+     "bio": "4,6 milliards d’années, en avoue 29. Tout tourne autour d’elle.",
+     "voice": {
+      "pitch": 1.2,
+      "rate": 0.95,
+      "gender": "f"
+     },
+     "scream": "ÉRUPTION ! JE FAIS UNE ÉRUPTION !",
+     "motives": [
+      {
+       "id": "solange_eclipse",
+       "text": "La Lune lui a volé la vedette pendant une éclipse"
+      },
+      {
+       "id": "solange_poems",
+       "text": "La Lune reçoit plus de poèmes qu’elle"
+      },
+      {
+       "id": "solange_thanks",
+       "text": "La Lune n’a jamais dit merci pour la lumière"
+      }
+     ]
+    },
+    {
+     "id": "zblorg",
+     "name": "Zblorg",
+     "role": "Touriste alien. Note tout sur 5.",
+     "bio": "Neuf yeux, zéro dent, un guide de voyage périmé.",
+     "voice": {
+      "pitch": 1.9,
+      "rate": 1.12,
+      "gender": "m"
+     },
+     "scream": "ALERTE GLUANTE ! ZÉRO SUR CINQ ! ZÉRO !",
+     "motives": [
+      {
+       "id": "zblorg_sample",
+       "text": "Il croyait que c’était un échantillon gratuit"
+      },
+      {
+       "id": "zblorg_parking",
+       "text": "La Lune lui a fait payer le parking"
+      },
+      {
+       "id": "zblorg_mum",
+       "text": "Il voulait un souvenir pour sa mère (elle a neuf bouches)"
+      }
+     ]
+    },
+    {
+     "id": "bajoues",
+     "name": "Commandant Bajoues",
+     "role": "Hamster militaire. N’a RIEN dans les joues.",
+     "bio": "Héros de guerre, selon lui. Joues suspectes, selon tout le monde.",
+     "voice": {
+      "pitch": 1.62,
+      "rate": 1.18,
+      "gender": "m"
+     },
+     "scream": "JOUES COMPROMISES ! JE RÉPÈTE : JOUES COMPROMISES !",
+     "motives": [
+      {
+       "id": "bajoues_winter",
+       "text": "Il fait des réserves pour l’hiver. L’hiver 2071."
+      },
+      {
+       "id": "bajoues_dare",
+       "text": "Quelqu’un lui a dit « t’es pas cap »"
+      },
+      {
+       "id": "bajoues_diet",
+       "text": "Il était au régime depuis onze minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cereal",
+   "free": false,
+   "title": "Céréales Killer",
+   "hook": "Un influenceur retrouvé tout mou dans un bol géant.",
+   "place": "Cuisine de la Villa des Abonnés",
+   "time": "23:45",
+   "victim": {
+    "name": "Kévin Crousti",
+    "state": "Mou. Très mou. Il flotte encore."
+   },
+   "flash": [
+    "Un influenceur plonge dans son petit-déjeuner et n’en ressort pas croustillant.",
+    "Le live a duré six heures. Personne n’a appelé les secours, mais le hashtag a très bien marché.",
+    "Trois témoins étaient dans la cuisine : un pigeon, une mamie et le frigo."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bowl",
+     "name": "Le bol géant"
+    },
+    {
+     "id": "phone",
+     "name": "Le téléphone du live"
+    },
+    {
+     "id": "milk",
+     "name": "La brique de lait"
+    },
+    {
+     "id": "window",
+     "name": "Le rebord de la fenêtre"
+    },
+    {
+     "id": "keyboard",
+     "name": "Le clavier gamer"
+    },
+    {
+     "id": "magnets",
+     "name": "Les aimants"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "plumeone",
+     "name": "Don Plumeone",
+     "role": "Pigeon. Parrain. Contrôle trois bancs.",
+     "bio": "On lui doit du respect, et des miettes. Surtout des miettes.",
+     "voice": {
+      "pitch": 0.5,
+      "rate": 0.8,
+      "gender": "m"
+     },
+     "scream": "RRROU RRROU RRROU ! PAS LES PLUMES !",
+     "motives": [
+      {
+       "id": "plumeone_ducks",
+       "text": "Kévin nourrissait les canards. Devant lui."
+      },
+      {
+       "id": "plumeone_tax",
+       "text": "Kévin refusait de payer la taxe sur les miettes"
+      },
+      {
+       "id": "plumeone_statue",
+       "text": "Kévin a fait enlever sa statue préférée"
+      }
+     ]
+    },
+    {
+     "id": "mamie",
+     "name": "Mamie Headshot",
+     "role": "Gameuse, 84 ans. Très, très toxique.",
+     "bio": "Tricote, puis détruit des enfants en ligne. Dans cet ordre.",
+     "voice": {
+      "pitch": 1.3,
+      "rate": 0.98,
+      "gender": "f"
+     },
+     "scream": "ÇA LAGUE ! JE JURE QUE ÇA LAGUE !",
+     "motives": [
+      {
+       "id": "mamie_wifi",
+       "text": "Kévin a coupé le Wi-Fi en pleine finale"
+      },
+      {
+       "id": "mamie_noob",
+       "text": "Kévin l’a traitée de débutante devant ses abonnés"
+      },
+      {
+       "id": "mamie_chair",
+       "text": "Kévin s’est assis dans sa chaise gaming"
+      }
+     ]
+    },
+    {
+     "id": "fredo",
+     "name": "Frédo le Frigo",
+     "role": "Frigo. Ment très, très mal.",
+     "bio": "Sa lumière s’allume quand il ment. Il pense que personne n’a remarqué.",
+     "voice": {
+      "pitch": 0.8,
+      "rate": 1.22,
+      "gender": "m"
+     },
+     "scream": "ALERTE PORTE OUVERTE ! BIP ! BIP ! BIP !",
+     "motives": [
+      {
+       "id": "fredo_new",
+       "text": "Kévin avait commandé un frigo connecté plus récent"
+      },
+      {
+       "id": "fredo_door",
+       "text": "Kévin laissait sa porte ouverte toute la nuit"
+      },
+      {
+       "id": "fredo_yogurt",
+       "text": "Kévin a insulté ses yaourts"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

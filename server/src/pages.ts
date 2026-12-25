@@ -50,7 +50,7 @@ export function deletePage(lang: Lang): string {
 <p>${fr
     ? 'La suppression est immédiate et définitive : e-mail, progression, parties et transcriptions. Les achats ne seront plus accessibles. Seuls les reçus de paiement, sans lien avec toi, sont conservés pour la comptabilité.'
     : 'Deletion is immediate and permanent: email, progress, games and transcripts. Purchases will no longer be accessible. Only payment receipts, no longer linked to you, are kept for accounting.'}</p>
-<p>${fr ? 'Tu peux aussi le faire dans le jeu : Paramètres, puis Supprimer mon compte.' : 'You can also do it in the game: Settings, then Delete my account.'}</p>
+<p>${fr ? 'Tu peux aussi le faire dans le jeu : Réglages, puis « Supprimer mes données ».' : 'You can also do it in the game: Settings, then “Delete my data”.'}</p>
 <form id="f"><label>E-mail<input name="email" type="email" autocomplete="email" required></label>
 <label>${fr ? 'Mot de passe' : 'Password'}<input name="password" type="password" autocomplete="current-password" required></label>
 <button style="background:var(--tomato)">${fr ? 'Supprimer définitivement' : 'Delete permanently'}</button></form><p id="m" role="status"></p>

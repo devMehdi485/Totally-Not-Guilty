@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/build
+**/dist
+**/.dart_tool
+**/.env
+**/.data
+**/key.properties
+**/*.jks
+app/android
+store

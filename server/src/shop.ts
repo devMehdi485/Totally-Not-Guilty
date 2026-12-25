@@ -59,8 +59,8 @@ export async function stripeCheckout(user: User, sku: string, lang: Lang): Promi
     metadata: { userId: user.id, sku },
     payment_intent_data: { metadata: { userId: user.id, sku } },
     locale: lang,
-    success_url: `${config.publicUrl}/?paid=1`,
-    cancel_url: `${config.publicUrl}/?paid=0`,
+    success_url: `${config.webUrl}/?paid=1`,
+    cancel_url: `${config.webUrl}/?paid=0`,
   });
   return s.url!;
 }

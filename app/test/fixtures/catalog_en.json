@@ -1,0 +1,616 @@
+{
+ "today": "2026-12-25",
+ "site": "totallynotguilty.app",
+ "daily": {
+  "caseId": "pop",
+  "twist": "What If It Was YOU?"
+ },
+ "payments": {
+  "stripe": false,
+  "google": false,
+  "test": true
+ },
+ "twists": [
+  {
+   "id": "normal",
+   "free": true,
+   "name": "Normal (sort of)",
+   "text": "No modifier. They’re just like this."
+  },
+  {
+   "id": "rhyme",
+   "free": true,
+   "name": "Rhyme or Crime",
+   "text": "Everyone answers in rhymes."
+  },
+  {
+   "id": "soap",
+   "free": true,
+   "name": "Telenovela",
+   "text": "Revelations, imaginary slaps, a secret twin."
+  },
+  {
+   "id": "sports",
+   "free": true,
+   "name": "Sports Commentary",
+   "text": "They commentate their own interrogation."
+  },
+  {
+   "id": "paranoid",
+   "free": true,
+   "name": "What If It Was YOU?",
+   "text": "They’re convinced the detective did it."
+  },
+  {
+   "id": "shopping",
+   "free": false,
+   "name": "Home Shopping",
+   "text": "Every alibi is on sale."
+  },
+  {
+   "id": "asmr",
+   "free": false,
+   "name": "ASMR",
+   "text": "Everybody whispers. It’s unbearable."
+  },
+  {
+   "id": "medieval",
+   "free": false,
+   "name": "Medieval Tavern",
+   "text": "Hear ye! ’Twas not I!"
+  },
+  {
+   "id": "horror",
+   "free": false,
+   "name": "Horror Trailer",
+   "text": "Deep voice. Everything is ominous. Even snacks."
+  }
+ ],
+ "products": [
+  {
+   "sku": "pack_saison1",
+   "cents": 499,
+   "name": "Season 1 Pack",
+   "text": "All 3 paid cases. 9 truths to uncover.",
+   "grants": [
+    "case_sauna",
+    "case_moon",
+    "case_cereal"
+   ]
+  },
+  {
+   "sku": "case_sauna",
+   "cents": 199,
+   "name": "Sauna Meltdown",
+   "text": "A snowman went to the sauna. He just wanted to sweat a little.",
+   "grants": [
+    "case_sauna"
+   ]
+  },
+  {
+   "sku": "case_moon",
+   "cents": 199,
+   "name": "Who Bit the Moon?",
+   "text": "There’s a chunk missing. There are teeth marks.",
+   "grants": [
+    "case_moon"
+   ]
+  },
+  {
+   "sku": "case_cereal",
+   "cents": 199,
+   "name": "Cereal Killer",
+   "text": "An influencer found completely soggy in a giant bowl.",
+   "grants": [
+    "case_cereal"
+   ]
+  },
+  {
+   "sku": "pack_dingueries",
+   "cents": 299,
+   "name": "Chaos Pack",
+   "text": "Pick your modifier, plus home shopping, ASMR, tavern and horror trailer.",
+   "grants": [
+    "twists"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "pop",
+   "free": true,
+   "title": "The Groom Went POP",
+   "hook": "The groom was a balloon. Every single guest is pointy.",
+   "place": "The Grand Prickle Ballroom",
+   "time": "21:07",
+   "victim": {
+    "name": "Gaston Balloon",
+    "state": "Deflated. Offended. Fits in an envelope."
+   },
+   "flash": [
+    "Tragedy at the ballroom: groom bursts with joy. Then just bursts.",
+    "The marriage lasted four seconds. A record, says the caterer.",
+    "Police are looking for someone pointy. The guests are a cactus, a hedgehog and a fork."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "balloon",
+     "name": "The groom (what’s left)"
+    },
+    {
+     "id": "cake",
+     "name": "The wedding cake"
+    },
+    {
+     "id": "turntable",
+     "name": "The DJ decks"
+    },
+    {
+     "id": "photo",
+     "name": "The photo booth"
+    },
+    {
+     "id": "bouquet",
+     "name": "The bouquet"
+    },
+    {
+     "id": "guestbook",
+     "name": "The guest book"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "rosa",
+     "name": "Rosa Pricklelove",
+     "role": "Bride. Cactus. Big hugger.",
+     "bio": "Widowed four seconds ago. Already asking for a hug.",
+     "voice": {
+      "pitch": 1.55,
+      "rate": 0.92,
+      "gender": "f"
+     },
+     "scream": "SWEETHEART, YOU ARE BREAKING MY POT!",
+     "motives": [
+      {
+       "id": "rosa_hotair",
+       "text": "Gaston was eloping with a hot-air balloon"
+      },
+      {
+       "id": "rosa_insurance",
+       "text": "She gets the life insurance: $12 and a voucher"
+      },
+      {
+       "id": "rosa_hug",
+       "text": "He never hugged her back (he has no arms)"
+      }
+     ]
+    },
+    {
+     "id": "kipik",
+     "name": "DJ Prickz",
+     "role": "Wedding DJ. Hedgehog. Heavy on bass.",
+     "bio": "Speaks in third person. Ends sentences with an air horn.",
+     "voice": {
+      "pitch": 1.35,
+      "rate": 1.28,
+      "gender": "m"
+     },
+     "scream": "CUT THE MUSIC! CUT EVERYTHING! CUT PRICKZ!",
+     "motives": [
+      {
+       "id": "kipik_slow",
+       "text": "Gaston demanded a 47-minute slow dance"
+      },
+      {
+       "id": "kipik_brush",
+       "text": "Gaston introduced him as “DJ Hairbrush”"
+      },
+      {
+       "id": "kipik_sugar",
+       "text": "Gaston wanted to pay him in candied almonds"
+      }
+     ]
+    },
+    {
+     "id": "fork",
+     "name": "Sir Forkington",
+     "role": "Caterer. Fork. Better than you.",
+     "bio": "Four prongs, zero smiles. Do not say the word “spoon”.",
+     "voice": {
+      "pitch": 0.62,
+      "rate": 0.88,
+      "gender": "m"
+     },
+     "scream": "NOT THE DISHWASHER! ANYTHING BUT THE DISHWASHER!",
+     "motives": [
+      {
+       "id": "fork_soup",
+       "text": "Gaston ordered an all-soup menu"
+      },
+      {
+       "id": "fork_plastic",
+       "text": "Gaston seated him with the plastic cutlery"
+      },
+      {
+       "id": "fork_stars",
+       "text": "Gaston gave his buffet 2 stars"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sauna",
+   "free": false,
+   "title": "Sauna Meltdown",
+   "hook": "A snowman went to the sauna. He just wanted to sweat a little.",
+   "place": "The Happy Pore Spa",
+   "time": "15:30",
+   "victim": {
+    "name": "Bernard Flake",
+    "state": "Liquid. Lives in a bucket now. Keeps asking how he’s doing."
+   },
+   "flash": [
+    "Wellness alert: snowman found extremely, extremely relaxed.",
+    "“Just a hat and a lot of water,” says the cleaner, who slipped on him.",
+    "Three guests were on site: a hairdryer, a yeti, and the victim’s own nose."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bucket",
+     "name": "The bucket (that’s Bernard)"
+    },
+    {
+     "id": "thermostat",
+     "name": "The thermostat"
+    },
+    {
+     "id": "towels",
+     "name": "The towel pile"
+    },
+    {
+     "id": "locker",
+     "name": "Locker no. 7"
+    },
+    {
+     "id": "register",
+     "name": "The spa register"
+    },
+    {
+     "id": "hat",
+     "name": "The hat"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "turbo",
+     "name": "Coach Turbo",
+     "role": "Hairdryer. Life coach. 2,000 watts.",
+     "bio": "He SHOUTS. He blows hot and hot.",
+     "voice": {
+      "pitch": 0.95,
+      "rate": 1.32,
+      "gender": "m"
+     },
+     "scream": "OVERHEATING! OVERHEATING! I SMELL PLASTIC!",
+     "motives": [
+      {
+       "id": "turbo_cold",
+       "text": "Bernard told his students cold is better for abs"
+      },
+      {
+       "id": "turbo_quit",
+       "text": "Bernard quit the “Dry in 30 Days” program after 4 minutes"
+      },
+      {
+       "id": "turbo_plug",
+       "text": "Bernard unplugged him mid-speech"
+      }
+     ]
+    },
+    {
+     "id": "yetina",
+     "name": "Yetina",
+     "role": "Yeti. Skincare influencer. Whispers.",
+     "bio": "47-step routine. 3 billion hairs. Everything is “all natural”.",
+     "voice": {
+      "pitch": 0.55,
+      "rate": 0.82,
+      "gender": "f"
+     },
+     "scream": "GRRROOOAAAR! … sorry. … GRRROOOAAAR!",
+     "motives": [
+      {
+       "id": "yetina_pores",
+       "text": "Bernard had flawless skin, no products, and bragged about it"
+      },
+      {
+       "id": "yetina_wax",
+       "text": "Bernard was about to reveal that she waxes"
+      },
+      {
+       "id": "yetina_collab",
+       "text": "Bernard stole her sponsorship with an ice cube brand"
+      }
+     ]
+    },
+    {
+     "id": "carl",
+     "name": "Carl Carrot",
+     "role": "Carrot. Victim’s ex-nose. Gone solo.",
+     "bio": "Left Bernard’s face “over creative differences”.",
+     "voice": {
+      "pitch": 1.75,
+      "rate": 1.05,
+      "gender": "m"
+     },
+     "scream": "DON’T MASH ME! I HAVE A CAREER!",
+     "motives": [
+      {
+       "id": "carl_radish",
+       "text": "Bernard replaced him with a radish"
+      },
+      {
+       "id": "carl_royalties",
+       "text": "Bernard wouldn’t pay royalties on his profile"
+      },
+      {
+       "id": "carl_mash",
+       "text": "Bernard threatened to turn him into mash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "free": false,
+   "title": "Who Bit the Moon?",
+   "hook": "There’s a chunk missing. There are teeth marks.",
+   "place": "The Moon, patio side",
+   "time": "03:12",
+   "victim": {
+    "name": "The Moon",
+    "state": "Bitten. Says she’s fine. She is not fine."
+   },
+   "flash": [
+    "Space news: the Moon goes from full to “mostly full” in a single bite.",
+    "The tides are confused. Werewolves are only three-quarters werewolf.",
+    "Three individuals were lurking in orbit: the Sun, an alien tourist and a hamster in uniform."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bite",
+     "name": "The bite mark"
+    },
+    {
+     "id": "crumbs",
+     "name": "The crumbs"
+    },
+    {
+     "id": "flag",
+     "name": "The flag"
+    },
+    {
+     "id": "telescope",
+     "name": "The security telescope"
+    },
+    {
+     "id": "reviews",
+     "name": "The review book"
+    },
+    {
+     "id": "rover",
+     "name": "The moon buggy"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "solange",
+     "name": "Sunny Diva",
+     "role": "The Sun. A star. Literally.",
+     "bio": "4.6 billion years old, admits to 29. Everything revolves around her.",
+     "voice": {
+      "pitch": 1.2,
+      "rate": 0.95,
+      "gender": "f"
+     },
+     "scream": "I’M FLARING! I AM HAVING A FLARE!",
+     "motives": [
+      {
+       "id": "solange_eclipse",
+       "text": "The Moon upstaged her during an eclipse"
+      },
+      {
+       "id": "solange_poems",
+       "text": "The Moon gets more poems than she does"
+      },
+      {
+       "id": "solange_thanks",
+       "text": "The Moon never said thanks for the light"
+      }
+     ]
+    },
+    {
+     "id": "zblorg",
+     "name": "Zblorg",
+     "role": "Alien tourist. Rates everything out of 5.",
+     "bio": "Nine eyes, zero teeth, one outdated travel guide.",
+     "voice": {
+      "pitch": 1.9,
+      "rate": 1.12,
+      "gender": "m"
+     },
+     "scream": "SLIME ALERT! ZERO OUT OF FIVE! ZERO!",
+     "motives": [
+      {
+       "id": "zblorg_sample",
+       "text": "He thought it was a free sample"
+      },
+      {
+       "id": "zblorg_parking",
+       "text": "The Moon charged him for parking"
+      },
+      {
+       "id": "zblorg_mum",
+       "text": "He wanted a souvenir for his mom (she has nine mouths)"
+      }
+     ]
+    },
+    {
+     "id": "bajoues",
+     "name": "Commander Cheeks",
+     "role": "Military hamster. NOTHING in his cheeks.",
+     "bio": "War hero, says he. Suspicious cheeks, says everyone.",
+     "voice": {
+      "pitch": 1.62,
+      "rate": 1.18,
+      "gender": "m"
+     },
+     "scream": "CHEEKS COMPROMISED! I REPEAT: CHEEKS COMPROMISED!",
+     "motives": [
+      {
+       "id": "bajoues_winter",
+       "text": "He’s stocking up for winter. Winter 2071."
+      },
+      {
+       "id": "bajoues_dare",
+       "text": "Somebody said “bet you won’t”"
+      },
+      {
+       "id": "bajoues_diet",
+       "text": "He’d been on a diet for eleven minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cereal",
+   "free": false,
+   "title": "Cereal Killer",
+   "hook": "An influencer found completely soggy in a giant bowl.",
+   "place": "Kitchen, Follower Mansion",
+   "time": "23:45",
+   "victim": {
+    "name": "Kevin Crispy",
+    "state": "Soggy. Very soggy. Still floating."
+   },
+   "flash": [
+    "Influencer dives into his breakfast and does not come out crunchy.",
+    "The livestream ran for six hours. Nobody called for help, but the hashtag did great.",
+    "Three witnesses were in the kitchen: a pigeon, a grandma and the fridge."
+   ],
+   "truths": 3,
+   "hotspots": [
+    {
+     "id": "bowl",
+     "name": "The giant bowl"
+    },
+    {
+     "id": "phone",
+     "name": "The livestream phone"
+    },
+    {
+     "id": "milk",
+     "name": "The milk carton"
+    },
+    {
+     "id": "window",
+     "name": "The window sill"
+    },
+    {
+     "id": "keyboard",
+     "name": "The gaming keyboard"
+    },
+    {
+     "id": "magnets",
+     "name": "The magnets"
+    }
+   ],
+   "suspects": [
+    {
+     "id": "plumeone",
+     "name": "Don Featherone",
+     "role": "Pigeon. Godfather. Runs three benches.",
+     "bio": "You owe him respect, and crumbs. Mostly crumbs.",
+     "voice": {
+      "pitch": 0.5,
+      "rate": 0.8,
+      "gender": "m"
+     },
+     "scream": "COO COO COO! NOT THE FEATHERS!",
+     "motives": [
+      {
+       "id": "plumeone_ducks",
+       "text": "Kevin was feeding the ducks. In front of him."
+      },
+      {
+       "id": "plumeone_tax",
+       "text": "Kevin wouldn’t pay the crumb tax"
+      },
+      {
+       "id": "plumeone_statue",
+       "text": "Kevin had his favourite statue removed"
+      }
+     ]
+    },
+    {
+     "id": "mamie",
+     "name": "Granny Headshot",
+     "role": "Gamer, 84. Very, very toxic.",
+     "bio": "Knits, then destroys children online. In that order.",
+     "voice": {
+      "pitch": 1.3,
+      "rate": 0.98,
+      "gender": "f"
+     },
+     "scream": "IT’S LAG! I SWEAR IT’S LAG!",
+     "motives": [
+      {
+       "id": "mamie_wifi",
+       "text": "Kevin cut the Wi-Fi during the finals"
+      },
+      {
+       "id": "mamie_noob",
+       "text": "Kevin called her a beginner in front of his followers"
+      },
+      {
+       "id": "mamie_chair",
+       "text": "Kevin sat in her gaming chair"
+      }
+     ]
+    },
+    {
+     "id": "fredo",
+     "name": "Freddy the Fridge",
+     "role": "Fridge. Terrible, terrible liar.",
+     "bio": "His light turns on when he lies. He thinks nobody has noticed.",
+     "voice": {
+      "pitch": 0.8,
+      "rate": 1.22,
+      "gender": "m"
+     },
+     "scream": "DOOR OPEN ALERT! BEEP! BEEP! BEEP!",
+     "motives": [
+      {
+       "id": "fredo_new",
+       "text": "Kevin had ordered a newer smart fridge"
+      },
+      {
+       "id": "fredo_door",
+       "text": "Kevin kept leaving his door open all night"
+      },
+      {
+       "id": "fredo_yogurt",
+       "text": "Kevin insulted his yogurts"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "id": "qupKbY1ewjyfhByc",
+ "caseId": "pop",
+ "lang": "en",
+ "daily": null,
+ "twist": {
+  "id": "normal",
+  "name": "Normal (sort of)",
+  "text": "No modifier. They’re just like this."
+ },
+ "questionsLeft": 11,
+ "maxQuestions": 12,
+ "mythos": [],
+ "found": [
+  {
+   "id": "balloon",
+   "name": "The groom (what’s left)",
+   "title": "Popped up high",
+   "text": "The hole is way up top, four and a half feet high. Even on tippy-paws, no hedgehog reaches that."
+  },
+  {
+   "id": "cake",
+   "name": "The wedding cake",
+   "title": "Rage menu",
+   "text": "The menu is stuck in the cake: “Soup. Soup. More soup.” Somebody crossed out “soup” so hard the paper tore."
+  },
+  {
+   "id": "turntable",
+   "name": "The DJ decks",
+   "title": "Abandoned decks",
+   "text": "A note on the decks: “BRB, there’s a BALLOON in the room.” Shaky ink. The headphones are under a table."
+  },
+  {
+   "id": "photo",
+   "name": "The photo booth",
+   "title": "Singles photos",
+   "text": "From 21:05 to 21:10: Rosa, alone, fourteen poses. She’s holding a sign that says “Back on the market”."
+  },
+  {
+   "id": "bouquet",
+   "name": "The bouquet",
+   "title": "Plastic bouquet",
+   "text": "The flowers are plastic. Like half the smiles in the room."
+  },
+  {
+   "id": "guestbook",
+   "name": "The guest book",
+   "title": "The 21:06 entry",
+   "text": "Written at 21:06, right by the dance floor, in ink and vinaigrette: “This wedding lacks class. And forks.”"
+  }
+ ],
+ "suspects": [
+  {
+   "id": "rosa",
+   "opened": true,
+   "cracked": false,
+   "stress": 10,
+   "log": [
+    {
+     "who": "suspect",
+     "text": "At 21:07 I was sitting nicely at my table, finishing my soup. I’m a simple woman, honey.",
+     "emotion": "smug"
+    }
+   ],
+   "claim": "At 21:07 I was sitting nicely at my table, finishing my soup. I’m a simple woman, honey.",
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  },
+  {
+   "id": "kipik",
+   "opened": true,
+   "cracked": false,
+   "stress": 20,
+   "log": [
+    {
+     "who": "suspect",
+     "text": "At 21:07 Prickz was setting the decks ON FIRE! Ask the crowd! Well… ask the waiter!",
+     "emotion": "smug"
+    },
+    {
+     "who": "detective",
+     "text": "Where were you?"
+    },
+    {
+     "who": "suspect",
+     "text": "At 21:07 Prickz was setting the decks ON FIRE! Ask the crowd! Well… ask the waiter!",
+     "emotion": "calm"
+    }
+   ],
+   "claim": "At 21:07 Prickz was setting the decks ON FIRE! Ask the crowd! Well… ask the waiter!",
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  },
+  {
+   "id": "fork",
+   "opened": true,
+   "cracked": false,
+   "stress": 10,
+   "log": [
+    {
+     "who": "suspect",
+     "text": "At 21:07 I was polishing silver in the pantry. Door shut. At the far end of the building.",
+     "emotion": "smug"
+    }
+   ],
+   "claim": "At 21:07 I was polishing silver in the pantry. Door shut. At the far end of the building.",
+   "crack": null,
+   "cleared": false,
+   "saw": null
+  }
+ ],
+ "verdict": null
+}

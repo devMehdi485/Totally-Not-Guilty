@@ -1,0 +1,142 @@
+{
+ "game": {
+  "id": "FfAsZbJyI9GCci2D",
+  "caseId": "pop",
+  "lang": "fr",
+  "daily": null,
+  "twist": {
+   "id": "normal",
+   "name": "Normal (enfin…)",
+   "text": "Aucune consigne. Ils sont déjà comme ça."
+  },
+  "questionsLeft": 11,
+  "maxQuestions": 12,
+  "mythos": [],
+  "found": [
+   {
+    "id": "balloon",
+    "name": "Le marié (ce qu’il en reste)",
+    "title": "Percé en hauteur",
+    "text": "Le trou est tout en haut, à 1 m 40 du sol. Même sur la pointe des pattes, un hérisson n’y arrive pas."
+   },
+   {
+    "id": "cake",
+    "name": "La pièce montée",
+    "title": "Menu plein de rage",
+    "text": "Le menu est planté dans le gâteau : « Soupe. Soupe. Re-soupe. » Quelqu’un a barré le mot « soupe » jusqu’à trouer le papier."
+   },
+   {
+    "id": "turntable",
+    "name": "Les platines",
+    "title": "Platines abandonnées",
+    "text": "Un mot sur les platines : « Je reviens, il y a un BALLON dans la salle. » L’encre tremble. Le casque traîne sous une table."
+   },
+   {
+    "id": "photo",
+    "name": "Le photomaton",
+    "title": "Photos de célibataire",
+    "text": "De 21 h 05 à 21 h 10 : Rosa, seule, quatorze poses. Elle tient une pancarte « De nouveau disponible »."
+   },
+   {
+    "id": "bouquet",
+    "name": "Le bouquet",
+    "title": "Bouquet en plastique",
+    "text": "Les fleurs sont en plastique. Comme le sourire de la moitié des invités."
+   },
+   {
+    "id": "guestbook",
+    "name": "Le livre d’or",
+    "title": "Message de 21 h 06",
+    "text": "Écrit à 21 h 06, au bord de la piste, à l’encre et à la vinaigrette : « Ce mariage manque de tenue. Et de fourchettes. »"
+   }
+  ],
+  "suspects": [
+   {
+    "id": "rosa",
+    "opened": true,
+    "cracked": false,
+    "stress": 10,
+    "log": [
+     {
+      "who": "suspect",
+      "text": "À 21 h 07, j’étais sagement à table, je finissais ma soupe. Je suis une femme simple, trésor.",
+      "emotion": "smug"
+     }
+    ],
+    "claim": "À 21 h 07, j’étais sagement à table, je finissais ma soupe. Je suis une femme simple, trésor.",
+    "crack": null,
+    "cleared": false,
+    "saw": null
+   },
+   {
+    "id": "kipik",
+    "opened": true,
+    "cracked": false,
+    "stress": 20,
+    "log": [
+     {
+      "who": "suspect",
+      "text": "À 21 h 07, Kipik mettait le FEU derrière les platines ! Demande à la foule ! Enfin… demande au serveur !",
+      "emotion": "smug"
+     },
+     {
+      "who": "detective",
+      "text": "Tu étais où ?"
+     },
+     {
+      "who": "suspect",
+      "text": "À 21 h 07, Kipik mettait le FEU derrière les platines ! Demande à la foule ! Enfin… demande au serveur !",
+      "emotion": "calm"
+     }
+    ],
+    "claim": "À 21 h 07, Kipik mettait le FEU derrière les platines ! Demande à la foule ! Enfin… demande au serveur !",
+    "crack": null,
+    "cleared": false,
+    "saw": null
+   },
+   {
+    "id": "fork",
+    "opened": true,
+    "cracked": false,
+    "stress": 10,
+    "log": [
+     {
+      "who": "suspect",
+      "text": "À 21 h 07, je lustrais l’argenterie au cellier. Porte close. À l’autre bout du bâtiment.",
+      "emotion": "smug"
+     }
+    ],
+    "claim": "À 21 h 07, je lustrais l’argenterie au cellier. Porte close. À l’autre bout du bâtiment.",
+    "crack": null,
+    "cleared": false,
+    "saw": null
+   }
+  ],
+  "verdict": {
+   "accused": "rosa",
+   "culprit": "fork",
+   "correct": false,
+   "motiveOk": false,
+   "evidenceOk": false,
+   "score": 0,
+   "rank": "D",
+   "newTruth": false,
+   "xp": 10,
+   "motive": "Gaston avait commandé un menu 100 % soupe",
+   "evidence": "guestbook",
+   "story": "Entrée : soupe. Plat : soupe. Dessert : soupe froide. Pour une fourchette, c’était une déclaration de guerre. Maître Fourchette a répondu d’un coup de poignet.",
+   "escape": "Je me retire. L’addition est sur la table. Elle est pour vous. Adieu, petite cuillère.",
+   "report": "👀 TOTALLY NOT GUILTY\nLe marié a fait POP · Rang D\n🟥 coupable 🟥 mobile 🟥 preuve\n🤥 0\nhttp://localhost:8099"
+  }
+ },
+ "progress": {
+  "xp": 10,
+  "games": 1,
+  "wins": 0,
+  "mythos": 0,
+  "solved": {},
+  "bestRank": {},
+  "streak": 0,
+  "lastDaily": null
+ }
+}

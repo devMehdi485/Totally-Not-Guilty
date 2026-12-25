@@ -6,7 +6,8 @@ import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { compress } from 'hono/compress';
 import { cors } from 'hono/cors';
-import { relative } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import { ModelActor, ScriptedActor } from './actor.js';
 import type { Act, Actor, Scene } from './actor.js';
 import * as auth from './auth.js';
@@ -91,7 +92,7 @@ export function createApp({ db, ai = config.aiKey ? new ModelActor() : null }: A
       return out;
     });
   }
-  const view = (g: Game, c: CaseFile) => engine.publicGame(g, c, config.publicUrl);
+  const view = (g: Game, c: CaseFile) => engine.publicGame(g, c, config.webUrl);
 
   // --- Socle ---------------------------------------------------------------
 
@@ -177,6 +178,7 @@ export function createApp({ db, ai = config.aiKey ? new ModelActor() : null }: A
     const d = engine.dailyPick(today());
     return c.json({
       today: today(),
+      site: config.webUrl.replace(/^https?:\/\/(www\.)?/, ''),
       daily: { caseId: d.caseId, twist: t(twistById(d.twistId).name, L) },
       payments: { stripe: Boolean(config.stripeKey), google: Boolean(config.googleServiceAccount), test: config.testPayments },
       twists: twists.map((x) => ({ id: x.id, free: x.free, name: t(x.name, L), text: t(x.text, L) })),
@@ -433,7 +435,15 @@ export function createApp({ db, ai = config.aiKey ? new ModelActor() : null }: A
     await next();
     c.header('Cache-Control', c.req.path.startsWith('/assets/') || c.req.path.startsWith('/canvaskit/') ? 'public, max-age=3600' : 'no-cache');
   });
+  // L'aperçu d'un lien partagé (WhatsApp, TikTok) exige une adresse complète pour l'image.
+  const home = async (c: Context<Env>) => {
+    const html = await readFile(join(config.webDir, 'index.html'), 'utf8').catch(() => null);
+    return html === null ? c.text('Site absent : lance « flutter build web » dans app/.', 404) : c.html(html.replaceAll('%SITE_URL%', config.webUrl));
+  };
+  app.get('/', home);
+  app.get('/index.html', home);
   app.use('*', serveStatic({ root }));
-  app.get('*', serveStatic({ root, path: 'index.html' }));
+  // Un fichier manquant doit répondre 404, pas la page d'accueil.
+  app.get('*', (c) => (/\.[a-z0-9]+$/i.test(c.req.path) ? c.notFound() : home(c)));
   return app;
 }

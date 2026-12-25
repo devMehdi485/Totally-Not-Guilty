@@ -21,11 +21,14 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final _twitch = TextEditingController(text: app.twitch);
+  late final TextEditingController _twitch = TextEditingController(text: app.twitch)
+    ..addListener(() {
+      final v = TwitchChat.clean(_twitch.text);
+      if (v != app.twitch) app.update(() => app.twitch = v);
+    });
 
   @override
   void dispose() {
-    app.update(() => app.twitch = TwitchChat.clean(_twitch.text));
     _twitch.dispose();
     super.dispose();
   }

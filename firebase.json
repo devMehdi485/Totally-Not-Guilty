@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "app/build/web",
+    "ignore": ["**/*.symbols", "**/.*"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }],
+    "headers": [
+      { "source": "/@(index.html|flutter_bootstrap.js|main.dart.js|manifest.json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}

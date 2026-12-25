@@ -52,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _wide(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final logo = math.min(size.width * .36, size.height * .75);
+    final logo = math.min(size.width * .36, size.height * .66);
     return Stack(
       children: [
         Positioned(left: size.width * .4, right: 0, top: size.height * .1, bottom: 0, child: const Lineup()),

@@ -6,7 +6,10 @@ const int = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v
 export const config = {
   production: env.NODE_ENV === 'production',
   port: int(env.PORT, 8080),
-  publicUrl: (env.PUBLIC_URL ?? 'http://localhost:8080').replace(/\/$/, ''),
+  /** Adresse de ce serveur. Render fournit la sienne tout seul. */
+  publicUrl: (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:8080').replace(/\/$/, ''),
+  /** Adresse du site, seulement s'il est hébergé ailleurs (Firebase, Vercel…). */
+  webUrl: (env.WEB_URL || env.PUBLIC_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:8080').replace(/\/$/, ''),
   webDir: env.WEB_DIR ?? fileURLToPath(new URL('../../app/build/web', import.meta.url)),
   allowedOrigins: (env.ALLOWED_ORIGINS ?? '*').split(',').map((s) => s.trim()),
   proxyHops: int(env.TRUSTED_PROXY_HOPS, env.NODE_ENV === 'production' ? 1 : 0),
