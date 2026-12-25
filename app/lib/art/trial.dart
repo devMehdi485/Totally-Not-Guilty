@@ -70,7 +70,7 @@ void paintTrial(Canvas canvas, Size size, TrialShow show, Act act, double t, {re
     return;
   }
   final n = show.suspects.length;
-  final floor = act == Act.sweep ? (tall ? h * .74 : h * .79) : (tall ? h * .66 : h * .86);
+  final floor = act == Act.sweep ? (tall ? h * .74 : h * .79) : (tall ? h * .6 : h * .86);
   final accused = show.accused;
 
   if (act == Act.sweep || accused == null) {
@@ -129,7 +129,7 @@ void paintTrial(Canvas canvas, Size size, TrialShow show, Act act, double t, {re
   final bg = flipped ? Pal.mint : color;
   canvas.drawRect(Rect.fromLTWH(-60, -60, w + 120, h + 120), Paint()..color = Color.lerp(bg, Pal.ink, .12)!);
   // Rayons.
-  final c = Offset(w / 2, tall ? h * .47 : h * .5);
+  final c = Offset(w / 2, tall ? h * .4 : h * .5);
   final reach = math.sqrt(w * w + h * h);
   final rays = Path();
   for (var i = 0; i < 14; i++) {
@@ -146,7 +146,7 @@ void paintTrial(Canvas canvas, Size size, TrialShow show, Act act, double t, {re
 
   // L'accusé, en très gros.
   final grow = _back(t / .42);
-  final big = (tall ? w * .8 : h * .74) * (.45 + .55 * grow);
+  final big = (tall ? math.min(w * .8, h * .42) : h * .74) * (.45 + .55 * grow);
   final panic = show.correct;
   final center = Offset(tall ? w / 2 : w * (flipped ? .4 : .5), floor - big * .56 + 26);
   paintSuspect(
@@ -174,7 +174,7 @@ void paintTrial(Canvas canvas, Size size, TrialShow show, Act act, double t, {re
       paintSuspect(canvas, Rect.fromCenter(center: pos - Offset(0, hop), width: fw, height: fw * 1.2), show.culprit!, Pose(t: clock, mood: Mood.happy, talk: u > 1 ? .4 : 0), still: calm);
       if (u > .9 && show.escape.isNotEmpty) {
         final r = tall ? Rect.fromLTWH(w * .05, h * .86, w * .6, h * .11) : Rect.fromLTWH(w * .66, h * .06, w * .31, h * .3);
-        _bubble(canvas, r, show.escape, 34, clock, tail: tall ? const Offset(1, .3) : const Offset(.5, 1));
+        _bubble(canvas, r, show.escape, 42, clock, tail: tall ? const Offset(1, .3) : const Offset(.5, 1));
       }
     }
   }
@@ -198,10 +198,13 @@ void paintTrial(Canvas canvas, Size size, TrialShow show, Act act, double t, {re
   if (panic && !calm) _confetti(canvas, w, h, t);
   _plate(canvas, show.names[accused] ?? '', Offset(center.dx, floor + (tall ? 58 : 46)), tall ? w * .8 : w * .36, Pal.mustard, size: tall ? 62 : 52);
   if (show.quote.isNotEmpty && t > (panic ? .9 : flipAt + .4)) {
-    final r = tall ? Rect.fromLTWH(w * .06, floor + 122, w * .88, h * .83 - floor - 122) : Rect.fromLTWH(w * .03, h * .5, w * .27, h * .4);
-    _bubble(canvas, r, show.quote, tall ? 46 : 38, clock, tail: tall ? const Offset(.5, 0) : const Offset(1, .3));
+    final r = tall ? Rect.fromLTWH(w * .06, floor + 160, w * .88, h * .84 - floor - 160) : Rect.fromLTWH(w * .03, h * .5, w * .27, h * .4);
+    _bubble(canvas, r, show.quote, tall ? 60 : 42, clock, tail: tall ? const Offset(.5, 0) : const Offset(1, .3));
   }
-  if (clip && tall && !flipped && show.correct) paintLogo(canvas, Rect.fromLTWH(w * .06, h * .845, w * .5, h * .13), clock, look: const Offset(.9, 0));
+  // Le nom du jeu reste à l'écran : on filme autant le téléphone qu'on partage le clip.
+  if (tall && !flipped && show.correct) {
+    paintLogo(canvas, clip ? Rect.fromLTWH(w * .06, h * .845, w * .5, h * .13) : Rect.fromLTWH(w * .2, h * .85, w * .6, h * .15), clock, look: const Offset(.9, 0));
+  }
   if (t < .3 && !calm) canvas.drawRect(Rect.fromLTWH(-60, -60, w + 120, h + 120), Paint()..color = Pal.white.withValues(alpha: 1 - t / .3));
   canvas.restore();
 }
